@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Custom TIC branding colors */
+  --tic-blue-600: #2563eb;
+  --tic-blue-500: #3b82f6;
+  --tic-indigo-600: #4f46e5;
+  --tic-indigo-500: #6366f1;
+  --tic-violet-600: #7c3aed;
+  --tic-violet-500: #8b5cf6;
+  
+  /* Jobright-inspired color */
+  --jobright-green: #00E881;
+  --jobright-cyan: #84f8de;
+  --jobright-blue: #77e1fb;
+}
+
+/* Header Animation Styles */
+@keyframes gradient-xy {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+.animate-gradient-xy {
+  background-size: 200% 200%;
+  animation: gradient-xy 15s ease infinite;
+}
+
+/* TIC Custom Gradient Classes */
+.tic-gradient-text {
+  @apply bg-gradient-to-r from-[var(--tic-blue-600)] via-[var(--tic-indigo-500)] to-[var(--tic-violet-600)] bg-clip-text text-transparent;
+}
+
+.tic-gradient-bg {
+  @apply bg-gradient-to-r from-[var(--tic-blue-600)] via-[var(--tic-indigo-500)] to-[var(--tic-violet-600)];
+}
+
+.tic-gradient-hover {
+  @apply hover:from-[var(--tic-blue-500)] hover:via-[var(--tic-indigo-400)] hover:to-[var(--tic-violet-500)];
+}
+
+/* Dropdown animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+/* Jobright-inspired gradient classes */
+.jobright-gradient-bg {
+  background: linear-gradient(132deg, var(--jobright-cyan) 0%, var(--jobright-blue) 100%);
+}
+
+.jobright-hero-bg {
+  background: linear-gradient(109deg, rgba(19, 242, 192, 0.11) 8.18%, rgba(128, 249, 222, 0.08) 40.96%, rgba(221, 250, 236, 0.11) 86.89%);
+}
+
+.jobright-btn {
+  @apply bg-[var(--jobright-green)] text-black font-medium rounded-full hover:opacity-90 transition-opacity;
+}
+
+.jobright-award-badge {
+  @apply relative py-1 px-3 rounded-full border border-gray-800 text-xs font-medium flex items-center gap-1;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+.tic-border {
+  @apply border-[var(--tic-blue-500)]/20;
+}
+
+.tic-text {
+  @apply text-[var(--tic-blue-600)];
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* Default Light Mode (Blue Theme) */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  
+  /* Blue primary color */
+  --primary: oklch(0.5 0.25 240);
+  --primary-foreground: oklch(0.985 0 0);
+  
+  --secondary: oklch(0.95 0.03 240);
+  --secondary-foreground: oklch(0.3 0.18 240);
+  
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  
+  --accent: oklch(0.97 0.05 240);
+  --accent-foreground: oklch(0.3 0.18 240);
+  
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.6 0.2 240);
+
+  /* TIC Custom Colors - Light Mode */
+  --tic-blue-600: #2563eb;
+  --tic-blue-500: #3b82f6;
+  --tic-indigo-600: #4f46e5;
+  --tic-indigo-500: #6366f1;
+  --tic-indigo-400: #818cf8;
+  --tic-violet-600: #7c3aed;
+  --tic-violet-500: #8b5cf6;
+  
+  /* Jobright green theme */
+  --jobright-green: #00E881;
+  --jobright-cyan: #84f8de;
+  --jobright-blue: #77e1fb;
+}
+
+.dark {
+  /* Dark Mode (Blue Theme) */
+  --background: oklch(0.15 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  
+  /* Blue primary color in dark mode */
+  --primary: oklch(0.7 0.25 240);
+  --primary-foreground: oklch(0.1 0 0);
+  
+  --secondary: oklch(0.25 0.1 240);
+  --secondary-foreground: oklch(0.985 0 0);
+  
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  
+  --accent: oklch(0.3 0.1 240);
+  --accent-foreground: oklch(0.985 0 0);
+  
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.25 240 / 50%);
+
+  /* TIC Custom Colors - Dark Mode */
+  --tic-blue-600: #60a5fa;
+  --tic-blue-500: #3b82f6;
+  --tic-indigo-600: #818cf8;
+  --tic-indigo-500: #6366f1;
+  --tic-indigo-400: #818cf8;
+  --tic-violet-600: #a78bfa;
+  --tic-violet-500: #8b5cf6;
+  
+  /* Jobright green theme - Dark Mode */
+  --jobright-green: #00E881;
+  --jobright-cyan: #84f8de;
+  --jobright-blue: #77e1fb;
+}
+
+/* Green Theme - Light Mode */
+:root.green {
+  --primary: oklch(0.5 0.25 145);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.95 0.03 145);
+  --secondary-foreground: oklch(0.3 0.18 145);
+  --accent: oklch(0.97 0.05 145);
+  --accent-foreground: oklch(0.3 0.18 145);
+  --ring: oklch(0.6 0.2 145);
+
+  /* TIC Custom Colors for Green theme */
+  --tic-blue-600: #059669;
+  --tic-blue-500: #10b981;
+  --tic-indigo-600: #047857;
+  --tic-indigo-500: #059669;
+  --tic-indigo-400: #10b981;
+  --tic-violet-600: #047857;
+  --tic-violet-500: #059669;
+}
+
+/* Green Theme - Dark Mode */
+.dark.green {
+  --primary: oklch(0.7 0.25 145);
+  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.25 0.1 145);
+  --secondary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.3 0.1 145);
+  --accent-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.7 0.25 145 / 50%);
+
+  /* TIC Custom Colors for Green theme - Dark Mode */
+  --tic-blue-600: #34d399;
+  --tic-blue-500: #10b981;
+  --tic-indigo-600: #10b981;
+  --tic-indigo-500: #059669;
+  --tic-indigo-400: #34d399;
+  --tic-violet-600: #10b981;
+  --tic-violet-500: #059669;
+}
+
+/* Purple Theme - Light Mode */
+:root.purple {
+  --primary: oklch(0.5 0.25 297);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.95 0.03 297);
+  --secondary-foreground: oklch(0.3 0.18 297);
+  --accent: oklch(0.97 0.05 297);
+  --accent-foreground: oklch(0.3 0.18 297);
+  --ring: oklch(0.6 0.2 297);
+
+  /* TIC Custom Colors for Purple theme */
+  --tic-blue-600: #9333ea;
+  --tic-blue-500: #a855f7;
+  --tic-indigo-600: #7e22ce;
+  --tic-indigo-500: #9333ea;
+  --tic-indigo-400: #a855f7;
+  --tic-violet-600: #7e22ce;
+  --tic-violet-500: #9333ea;
+}
+
+/* Purple Theme - Dark Mode */
+.dark.purple {
+  --primary: oklch(0.7 0.25 297);
+  --primary-foreground: oklch(0.1 0 0);
+  --secondary: oklch(0.25 0.1 297);
+  --secondary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.3 0.1 297);
+  --accent-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.7 0.25 297 / 50%);
+
+  /* TIC Custom Colors for Purple theme - Dark Mode */
+  --tic-blue-600: #c084fc;
+  --tic-blue-500: #a855f7;
+  --tic-indigo-600: #a855f7;
+  --tic-indigo-500: #9333ea;
+  --tic-indigo-400: #c084fc;
+  --tic-violet-600: #a855f7;
+  --tic-violet-500: #9333ea;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  }
+}
+
+/* Custom animation for hover effects */
+@keyframes pulse-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(79, 70, 229, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+  }
+}
+
+.pulse-border:hover {
+  animation: pulse-border 2s infinite;
+}
+
+/* Jobright-inspired badge style */
+.badge {
+  @apply inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-black {
+  @apply bg-black text-white;
+}
+
+.badge-outline {
+  @apply bg-transparent border;
+}
+
+/* Jobright-inspired progress indicator */
+.step-indicator {
+  @apply flex items-center;
+}
+
+.step-indicator .step {
+  @apply flex items-center justify-center w-8 h-8 rounded-full border-2 font-medium;
+}
+
+.step-indicator .step.active {
+  @apply bg-[var(--jobright-green)] text-black border-[var(--jobright-green)];
+}
+
+.step-indicator .step.completed {
+  @apply bg-[var(--jobright-green)] text-black border-[var(--jobright-green)];
+}
+
+.step-indicator .step-connector {
+  @apply w-10 h-0.5 bg-gray-300;
+}
+
+.step-indicator .step-connector.active {
+  @apply bg-[var(--jobright-green)];
+}
